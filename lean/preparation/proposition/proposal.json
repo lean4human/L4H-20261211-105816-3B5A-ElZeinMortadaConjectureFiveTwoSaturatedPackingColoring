@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The finite graph $G$ is simple and undirected.",
+      "id": "finite-simple-undirected-graph",
+      "lean_fragment": "∀ (V : Type) [Fintype V] [DecidableEq V]\n      (G : SimpleGraph V) [DecidableRel G.Adj]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is subcubic if every vertex has degree at most $3$.",
+      "id": "subcubic-degree-bound",
+      "lean_fragment": "(∀ v : V, G.degree v ≤ 3) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is $2$-saturated if each vertex of degree $3$ has at most two neighbors of degree $3$.",
+      "id": "two-saturation",
+      "lean_fragment": "(∀ v : V, G.degree v = 3 →\n      ((G.neighborFinset v).filter (fun u => G.degree u = 3)).card ≤ 2) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The local girth $g(v)$ is the length of the shortest cycle through $v$, and is $\\infty$ if no cycle contains $v$. The parameter $g_3(G)=\\max\\{g(v):\\deg_G(v)=3\\}$ equals $3$ exactly when $G$ has at least one vertex of degree $3$ and every vertex of degree $3$ belongs to a triangle.",
+      "id": "maximum-local-girth-three",
+      "lean_fragment": "(∃ v : V, G.degree v = 3) →\n    (∀ v : V, G.degree v = 3 →\n      ∃ x y : V, G.Adj v x ∧ G.Adj x y ∧ G.Adj y v) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every finite simple undirected $2$-saturated subcubic graph $G$ with $g_3(G)=3$ admits a $(2,2,2,2,3)$-packing coloring.\n\nThat is, there exists a coloring $c:V(G)\\to\\{1,2,3,4,5\\}$ such that any distinct vertices $u,v$ with $c(u)=c(v)\\in\\{1,2,3,4\\}$ satisfy $d_G(u,v)>2$, and any distinct vertices with $c(u)=c(v)=5$ satisfy $d_G(u,v)>3$. The color labels are distinct, and a color class may be empty.",
+      "id": "packing-coloring",
+      "lean_fragment": "∃ c : V → Fin 5, ∀ u v : V, u ≠ v → c u = c v →\n      if c u = (4 : Fin 5) then (3 : ℕ∞) < G.edist u v\n      else (2 : ℕ∞) < G.edist u v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The graph may be disconnected. The distance $d_G(u,v)$ is $\\infty$ when there is no path from $u$ to $v$.",
+      "id": "extended-distance-and-components",
+      "lean_fragment": "if c u = (4 : Fin 5) then (3 : ℕ∞) < G.edist u v\n      else (2 : ℕ∞) < G.edist u v",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4a2aaceb1f9829b2f5e40b18384efe7cb4c5b0d5",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target expresses the original assertion as the existence of a coloring with five labels. Four labels require distance strictly greater than two, and the fifth requires distance strictly greater than three. The target expresses local girth three through the existence of a vertex of degree three and the triangle condition on every such vertex.",
+      "credit": "Ayman El Zein and Maidoun Mortada posed Conjecture Five on page twenty-seven of version one of their preprint. Their Theorem Five establishes the five-color bound with distance strictly greater than two within every color class.",
+      "motivation": "The authors obtained a five-color packing in which vertices of a common color must be more than two steps apart. For two-saturated subcubic graphs with at least one vertex of degree three and with every such vertex on a triangle, they ask whether one color can always have a stricter separation.",
+      "statement": "Every finite simple undirected $2$-saturated subcubic graph $G$ with $g_3(G)=3$ admits a $(2,2,2,2,3)$-packing coloring.\n\nThat is, there exists a coloring $c:V(G)\\to\\{1,2,3,4,5\\}$ such that any distinct vertices $u,v$ with $c(u)=c(v)\\in\\{1,2,3,4\\}$ satisfy $d_G(u,v)>2$, and any distinct vertices with $c(u)=c(v)=5$ satisfy $d_G(u,v)>3$. The color labels are distinct, and a color class may be empty.",
+      "title": "A stronger packing coloring for two-saturated subcubic graphs"
+    },
+    "zh": {
+      "contribution": "冻结目标用五个有标签的颜色类表达原猜想。前四类中不同同色顶点的距离严格大于二，第五类严格大于三。三度顶点的局部围长最大值等于三，以存在三度顶点且每个三度顶点都位于三角形上来表述。",
+      "credit": "Ayman El Zein 和 Maidoun Mortada 在预印本第一版第二十七页提出猜想五。他们在同文定理五证明了五个颜色类内的距离均严格大于二的界。",
+      "motivation": "原作者证明同一类图存在五色填充染色，每一类内不同顶点的距离均严格大于二。他们进一步询问，若二饱和次三次图至少有一个三度顶点，且每个三度顶点都位于三角形上，能否总把其中一类的距离要求提高。",
+      "statement": "设 $G$ 为有限、简单、无向的 $2$-饱和次三次图。若 $g_3(G)=3$，则 $G$ 存在 $(2,2,2,2,3)$-填充染色。\n\n也就是说，存在染色 $c:V(G)\\to\\{1,2,3,4,5\\}$。对任意不同顶点 $u,v$，若 $c(u)=c(v)\\in\\{1,2,3,4\\}$，则 $d_G(u,v)>2$。若 $c(u)=c(v)=5$，则 $d_G(u,v)>3$。五个颜色标签互不相同，允许有空颜色类。",
+      "title": "二饱和次三次图的更强填充染色"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-105816-3B5A-ElZeinMortadaConjectureFiveTwoSaturatedPackingColoring",
+  "review_scope": {
+    "boundary_cases": "The maximum equal to three requires a nonempty set of degree-three vertices. Isolated vertices and disconnected components are allowed. An unused color or a color assigned to one vertex imposes no distance condition.",
+    "correspondence": {
+      "conclusion": "There exists an assignment to five labels such that distinct vertices sharing any one of the first four labels have distance greater than two and those sharing the fifth have distance greater than three.",
+      "correspondence": "The finite simple graph binders, pointwise degree bound, filtered neighbor count, existential degree witness, and three adjacency tests encode all graph assumptions. The two branches of the color-label test cover all five labels.",
+      "definitions": "Section One, pages two and three, defines the finite simple undirected graph class, the degree bound, saturation, local girth, and the strict same-color distance requirements.",
+      "hypotheses": "The graph has maximum degree at most three, each degree-three vertex has at most two degree-three neighbors, some vertex has degree three, and every degree-three vertex lies on a triangle.",
+      "reviewer": "site-review-q7rB00lNDyBEwqzbDHeCPwRR2M-cURV3p3t-bUWai8E",
+      "scope": "The target is the positive universal Conjecture Five, also summarized in Table One on page four. Theorem Five on pages thirteen and fourteen establishes the bound with distance greater than two for all five labels.",
+      "source_statement": "Section Five, page twenty-seven, Conjecture Five covers every two-saturated subcubic graph in which the maximum of the local girths at degree-three vertices equals three. It asserts the specified five-color packing."
+    },
+    "dependencies": "The target uses the Mathlib simple graph metric import for adjacency, the finite degree and neighbor finset operations, and extended distance. It requires no prior solution of the conjecture.",
+    "domains": "Finite vertex types represent the vertices of any finite simple undirected graph. Coloring is an assignment on the whole vertex set, and extended distances allow infinite values for pairs in different components.",
+    "nonvacuity": "Take a triangle with one new pendant vertex connected to each corner. Exactly the corners have degree three. Each corner has two degree-three neighbors and lies on the triangle.",
+    "preparer": "site-publication-4a2aaceb1f9829b2f5e40b18384efe7cb4c5b0d5",
+    "reviewer": "site-review-q7rB00lNDyBEwqzbDHeCPwRR2M-cURV3p3t-bUWai8E",
+    "source_sha256": "b97ce4f5c4f647d389d8bea1e1e2a9a730c1bb269a095f096911efa446eeeaca",
+    "target_digest": "7a3013524b1f873a35a05f9de9141acebdc27169f4bf3426c28270ae1133a457"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ayman El Zein",
+      "Maidoun Mortada"
+    ],
+    "locator": "Section Five, Sharpness of the Results and Open Problems, page twenty-seven, Conjecture Five",
+    "path": "README.md",
+    "prior_credit": "Ayman El Zein and Maidoun Mortada posed Conjecture Five. They also proved the five-color bound with the same separation requirement in all five classes in Theorem Five of the same paper.",
+    "revision": "4a2aaceb1f9829b2f5e40b18384efe7cb4c5b0d5",
+    "sha256": "b97ce4f5c4f647d389d8bea1e1e2a9a730c1bb269a095f096911efa446eeeaca"
+  },
+  "source_digest": "b97ce4f5c4f647d389d8bea1e1e2a9a730c1bb269a095f096911efa446eeeaca",
+  "sources": {
+    "README.md": {
+      "sha256": "b97ce4f5c4f647d389d8bea1e1e2a9a730c1bb269a095f096911efa446eeeaca"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Metric\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] [DecidableEq V]\n      (G : SimpleGraph V) [DecidableRel G.Adj],\n    (∀ v : V, G.degree v ≤ 3) →\n    (∀ v : V, G.degree v = 3 →\n      ((G.neighborFinset v).filter (fun u => G.degree u = 3)).card ≤ 2) →\n    (∃ v : V, G.degree v = 3) →\n    (∀ v : V, G.degree v = 3 →\n      ∃ x y : V, G.Adj v x ∧ G.Adj x y ∧ G.Adj y v) →\n    ∃ c : V → Fin 5, ∀ u v : V, u ≠ v → c u = c v →\n      if c u = (4 : Fin 5) then (3 : ℕ∞) < G.edist u v\n      else (2 : ℕ∞) < G.edist u v\n",
+    "state": "preparing",
+    "target_digest": "7a3013524b1f873a35a05f9de9141acebdc27169f4bf3426c28270ae1133a457"
+  },
+  "target_id": "proposition"
+}
