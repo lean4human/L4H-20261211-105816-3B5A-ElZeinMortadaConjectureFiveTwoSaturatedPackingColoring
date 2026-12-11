@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-105816-3B5A-ElZeinMortadaConjectureFiveTwoSaturatedPackingColoring",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Every finite simple undirected $2$-saturated subcubic graph $G$ with $g_3(G)=3$ admits a $(2,2,2,2,3)$-packing coloring.\n\nThat is, there exists a coloring $c:V(G)\\to\\{1,2,3,4,5\\}$ such that any distinct vertices $u,v$ with $c(u)=c(v)\\in\\{1,2,3,4\\}$ satisfy $d_G(u,v)>2$, and any distinct vertices with $c(u)=c(v)=5$ satisfy $d_G(u,v)>3$. The color labels are distinct, and a color class may be empty.",
+          "title": "A stronger packing coloring for two-saturated subcubic graphs",
+          "value": "The conjecture asks whether two-saturation and triangular local structure guarantee a five-color packing in which one class has a larger minimum separation than the other four."
+        },
+        "zh": {
+          "statement": "设 $G$ 为有限、简单、无向的 $2$-饱和次三次图。若 $g_3(G)=3$，则 $G$ 存在 $(2,2,2,2,3)$-填充染色。\n\n也就是说，存在染色 $c:V(G)\\to\\{1,2,3,4,5\\}$。对任意不同顶点 $u,v$，若 $c(u)=c(v)\\in\\{1,2,3,4\\}$，则 $d_G(u,v)>2$。若 $c(u)=c(v)=5$，则 $d_G(u,v)>3$。五个颜色标签互不相同，允许有空颜色类。",
+          "title": "二饱和次三次图的更强填充染色",
+          "value": "该猜想探索二饱和性与三度顶点的局部三角形结构，是否足以保证一种五色填充染色，使其中一个颜色类具有比其余四类更大的最小间距。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ayman El Zein",
+          "Maidoun Mortada"
+        ],
+        "locator": "Section Five, Sharpness of the Results and Open Problems, page twenty-seven, Conjecture Five",
+        "path": "README.md",
+        "prior_credit": "Ayman El Zein and Maidoun Mortada posed Conjecture Five. They also proved the five-color bound with the same separation requirement in all five classes in Theorem Five of the same paper.",
+        "revision": "4a2aaceb1f9829b2f5e40b18384efe7cb4c5b0d5",
+        "sha256": "b97ce4f5c4f647d389d8bea1e1e2a9a730c1bb269a095f096911efa446eeeaca"
+      },
+      "state": "preparing",
+      "target_digest": "7a3013524b1f873a35a05f9de9141acebdc27169f4bf3426c28270ae1133a457"
+    }
+  }
 }
