@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The graph may be disconnected, and its vertices may include isolated points. The later degree witness excludes the empty graph.",
+      "clause": "finite-simple-undirected-graph",
+      "conclusion": "For each graph satisfying the later restrictions the proposition asks for the existence of a packing coloring of its whole vertex set.",
+      "definitions": "A finite vertex enumeration represents finiteness, and SimpleGraph gives a symmetric adjacency relation with no loops.",
+      "dependencies": "The target uses Mathlib SimpleGraph and Fintype to represent the graph and its finite vertex set.",
+      "hypotheses": "Decidable vertex equality and adjacency can be supplied for any finite graph using classical decisions. They enable neighbor finsets.",
+      "nonvacuity": "A triangle with one pendant vertex attached to each corner is a finite simple undirected graph satisfying the remaining hypotheses.",
+      "quantifiers": "The proposition quantifies over each finite vertex type and every simple graph on it before imposing the graph hypotheses.",
+      "scope_and_credit": "The graph convention comes from Section One, page two of the paper by Ayman El Zein and Maidoun Mortada.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Vertices of degree zero, one, and two can occur in a subcubic graph and remain in the domain of the coloring.",
+      "clause": "subcubic-degree-bound",
+      "conclusion": "The degree bound restricts the universally quantified graph before the existence of the coloring is asserted.",
+      "definitions": "The paper defines subcubic graphs by a maximum degree at most three, which is equivalent here to the pointwise degree bound.",
+      "dependencies": "Mathlib SimpleGraph.degree counts the neighbors in the finite graph and gives the natural number in the inequality.",
+      "hypotheses": "Every degree is at most three. The separate local-girth condition later supplies a vertex whose degree is exactly three.",
+      "nonvacuity": "A triangle with pendant vertices at its three corners has degrees three at the corners and one at the pendant vertices.",
+      "quantifiers": "The degree bound is universally quantified over all vertices of each fixed graph.",
+      "scope_and_credit": "The degree restriction is part of the authors’ definition in Section One and the graph class in their Conjecture Five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A degree-three vertex may have exactly two degree-three neighbors. Vertices of lower degree impose no separate saturation restriction.",
+      "clause": "two-saturation",
+      "conclusion": "Saturation is an incoming hypothesis for the same packing-coloring conclusion, with the bound interpreted inclusively.",
+      "definitions": "Filtering the neighbor finset by degree three counts precisely the neighbors that contribute to the saturation bound.",
+      "dependencies": "The neighbor finset and its filter use the finite vertex type and the decidable adjacency of the simple graph.",
+      "hypotheses": "The primary definition on page two bounds the count by two. A third neighbor can have degree one or degree two under the global degree bound.",
+      "nonvacuity": "Each corner of a triangle with one pendant neighbor at each corner has two degree-three neighbors and satisfies the bound.",
+      "quantifiers": "For each vertex the cardinality restriction is required whenever that vertex has degree three.",
+      "scope_and_credit": "This clause uses El Zein and Mortada’s explicit at-most definition on page two, which includes the case of a pendant neighbor.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Graphs with no degree-three vertices fail the existence premise. A degree-three vertex off every triangle fails the universal premise.",
+      "clause": "maximum-local-girth-three",
+      "conclusion": "The three adjacency assertions give a three-cycle through the specified vertex. Looplessness forces the three triangle vertices to be distinct.",
+      "definitions": "The displayed definition takes the maximum of the shortest cycle lengths through the degree-three vertices. A vertex on no cycle has infinite local girth.",
+      "dependencies": "The expansion uses adjacency, the degree count, and looplessness. It requires no imported theorem about the conjecture.",
+      "hypotheses": "A finite nonempty collection of local girths has maximum three exactly when all its values are three, because every simple cycle has length at least three.",
+      "nonvacuity": "A triangle with one pendant vertex attached to each corner gives a nonempty degree-three set whose three local girths are all three.",
+      "quantifiers": "The target requires some degree-three vertex and separately quantifies the triangle condition over every degree-three vertex.",
+      "scope_and_credit": "The maximum displayed on page three and the triangle arguments in Section Three support the reading of the authors’ local-girth condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Unused labels are allowed and impose no pair condition. For a singleton class, no two distinct vertices can trigger the distance test.",
+      "clause": "packing-coloring",
+      "conclusion": "Index four has extended distance strictly greater than three. The four other indices each have extended distance strictly greater than two.",
+      "definitions": "A function into five finite labels assigns one label to every vertex. Lean labels zero through four correspond in order to the paper’s labels one through five.",
+      "dependencies": "Mathlib Fin provides the label type. The simple graph extended distance gives the strictly ordered distances used in both branches.",
+      "hypotheses": "The antecedents for each distance test are that the two vertices are distinct and that their assigned labels agree.",
+      "nonvacuity": "For the graph formed by adding three pendant vertices to a triangle, the three corners can take separate labels and all leaves can share a fourth label at pairwise distance three.",
+      "quantifiers": "For every graph meeting the premises, there exists a coloring. For that coloring every distinct pair with the same label must satisfy its distance bound.",
+      "scope_and_credit": "Section One defines packing colorability and Section Five states this specific sequence as Conjecture Five of El Zein and Mortada.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An isolated vertex can take any label because all its distances to distinct vertices are infinite.",
+      "clause": "extended-distance-and-components",
+      "conclusion": "The same color can be reused across components, so a single coloring of the whole graph expresses the componentwise packing requirement.",
+      "definitions": "The extended graph distance is the length of a shortest path for a reachable pair and infinite for an unreachable pair.",
+      "dependencies": "Mathlib SimpleGraph.edist uses extended natural numbers, allowing infinite distances and the comparison with two and three.",
+      "hypotheses": "In the absence of a connecting path, the extended distance satisfies the strict comparison with either finite threshold.",
+      "nonvacuity": "Adding an isolated vertex to a triangle with three pendant vertices preserves all the graph hypotheses and illustrates the distance convention.",
+      "quantifiers": "The pairwise requirement ranges over every pair of distinct equally colored vertices in the graph, regardless of component.",
+      "scope_and_credit": "The finite simple undirected graph convention of Section One and the universal statement on page twenty-seven permit disconnected graphs.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "80905ac79d9030fe87c2c8568f091b2362af8b0e6de2343e441609b3a90ed6ee",
+  "repository": "lean4human/L4H-20261211-105816-3B5A-ElZeinMortadaConjectureFiveTwoSaturatedPackingColoring",
+  "reviewer_operation": "site-review-q7rB00lNDyBEwqzbDHeCPwRR2M-cURV3p3t-bUWai8E",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The whole of Conjecture Five on page twenty-seven is present. Section One fixes the finite simple undirected domain, the subcubic bound, the at-most definition of two-saturation, the displayed local-girth maximum, and the strict separation for distinct vertices sharing a label. The degree-three witness and the universal triangle condition together characterize the displayed maximum equaling three. The quantifier order gives a possibly different coloring for each admissible graph, and the two branches assign the requested thresholds to all five labels. Extended distance accounts for disconnected pairs. Table One lists the same assertion, and the weaker bound in Theorem Five leaves the fifth-label condition open in the cited version.",
+  "source_digest": "b97ce4f5c4f647d389d8bea1e1e2a9a730c1bb269a095f096911efa446eeeaca",
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "该猜想探索二饱和性与三度顶点的局部三角形结构，是否足以保证一种五色填充染色，使其中一个颜色类具有比其余四类更大的最小间距。"
         }
       },
+      "review": {
+        "boundary_cases": "The maximum equal to three requires a nonempty set of degree-three vertices. Isolated vertices and disconnected components are allowed. An unused color or a color assigned to one vertex imposes no distance condition.",
+        "correspondence": {
+          "conclusion": "There exists an assignment to five labels such that distinct vertices sharing any one of the first four labels have distance greater than two and those sharing the fifth have distance greater than three.",
+          "correspondence": "The finite simple graph binders, pointwise degree bound, filtered neighbor count, existential degree witness, and three adjacency tests encode all graph assumptions. The two branches of the color-label test cover all five labels.",
+          "definitions": "Section One, pages two and three, defines the finite simple undirected graph class, the degree bound, saturation, local girth, and the strict same-color distance requirements.",
+          "hypotheses": "The graph has maximum degree at most three, each degree-three vertex has at most two degree-three neighbors, some vertex has degree three, and every degree-three vertex lies on a triangle.",
+          "reviewer": "site-review-q7rB00lNDyBEwqzbDHeCPwRR2M-cURV3p3t-bUWai8E",
+          "scope": "The target is the positive universal Conjecture Five, also summarized in Table One on page four. Theorem Five on pages thirteen and fourteen establishes the bound with distance greater than two for all five labels.",
+          "source_statement": "Section Five, page twenty-seven, Conjecture Five covers every two-saturated subcubic graph in which the maximum of the local girths at degree-three vertices equals three. It asserts the specified five-color packing."
+        },
+        "dependencies": "The target uses the Mathlib simple graph metric import for adjacency, the finite degree and neighbor finset operations, and extended distance. It requires no prior solution of the conjecture.",
+        "domains": "Finite vertex types represent the vertices of any finite simple undirected graph. Coloring is an assignment on the whole vertex set, and extended distances allow infinite values for pairs in different components.",
+        "evidence": {
+          "audit_sha256": "69b3fc89f3d138b89328db41cbae5bd5de11a9027d15e88614ea42d52c0995b6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "80905ac79d9030fe87c2c8568f091b2362af8b0e6de2343e441609b3a90ed6ee"
+        },
+        "nonvacuity": "Take a triangle with one new pendant vertex connected to each corner. Exactly the corners have degree three. Each corner has two degree-three neighbors and lies on the triangle.",
+        "preparer": "site-publication-4a2aaceb1f9829b2f5e40b18384efe7cb4c5b0d5",
+        "reviewer": "site-review-q7rB00lNDyBEwqzbDHeCPwRR2M-cURV3p3t-bUWai8E",
+        "source_sha256": "b97ce4f5c4f647d389d8bea1e1e2a9a730c1bb269a095f096911efa446eeeaca",
+        "target_digest": "7a3013524b1f873a35a05f9de9141acebdc27169f4bf3426c28270ae1133a457"
+      },
       "source": {
         "authors": [
           "Ayman El Zein",
@@ -35,7 +59,7 @@
         "revision": "4a2aaceb1f9829b2f5e40b18384efe7cb4c5b0d5",
         "sha256": "b97ce4f5c4f647d389d8bea1e1e2a9a730c1bb269a095f096911efa446eeeaca"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7a3013524b1f873a35a05f9de9141acebdc27169f4bf3426c28270ae1133a457"
     }
   }
